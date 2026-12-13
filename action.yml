@@ -1,5 +1,5 @@
 name: RepoGuard Security Audit
-description: Find leaked secrets (incl. git history), vulnerable dependencies and insecure Docker / GitHub Actions config. Results appear in the Security tab.
+description: "Find leaked secrets (incl. git history), vulnerable dependencies and insecure Docker / GitHub Actions config. Results appear in the Security tab."
 author: serene-philip
 branding:
   icon: shield
@@ -7,33 +7,33 @@ branding:
 
 inputs:
   path:
-    description: Directory to scan
+    description: "Directory to scan"
     default: "."
   fail-on:
-    description: Fail the job if a finding is at least this severe (critical, high, medium, low, none)
+    description: "Fail the job if a finding is at least this severe (critical, high, medium, low, none)"
     default: high
   history:
-    description: Also scan the full git history for secrets (use actions/checkout with fetch-depth 0)
+    description: "Also scan the full git history for secrets (use actions/checkout with fetch-depth 0)"
     default: "false"
   offline:
-    description: Skip the OSV.dev dependency vulnerability lookup
+    description: "Skip the OSV.dev dependency vulnerability lookup"
     default: "false"
   upload-sarif:
-    description: Upload results to GitHub code scanning (needs `security-events: write`)
+    description: "Upload results to GitHub code scanning (needs `security-events: write`)"
     default: "true"
   sarif-file:
-    description: Where to write the SARIF report
+    description: "Where to write the SARIF report"
     default: repoguard.sarif
 
 outputs:
   exit-code:
-    description: 0 = passed, 1 = findings at or above fail-on, 2 = error
+    description: "0 = passed, 1 = findings at or above fail-on, 2 = error"
     value: ${{ steps.scan.outputs.exit-code }}
 
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.12"
 
@@ -65,7 +65,7 @@ runs:
 
     - name: Upload SARIF to code scanning
       if: ${{ always() && inputs.upload-sarif == 'true' && steps.scan.outputs.exit-code != '2' }}
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ inputs.sarif-file }}
         category: repoguard

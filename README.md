@@ -52,7 +52,7 @@ jobs:
   repoguard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0       # needed for history scanning
       - uses: serene-philip/RepoGuard@v1
