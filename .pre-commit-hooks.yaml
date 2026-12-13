@@ -1,0 +1,7 @@
+- id: repoguard
+  name: RepoGuard security audit
+  description: Block commits containing secrets or insecure config.
+  entry: repoguard scan --offline --fail-on high
+  language: python
+  pass_filenames: false
+  always_run: true
